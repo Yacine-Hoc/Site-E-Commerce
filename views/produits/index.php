@@ -54,9 +54,9 @@ include '../templates/header.php';
                         <div class="col-md-4 mb-4">
                             <div class="card h-100 shadow-sm">
                                 <?php 
-                                    $img_src = !empty($image) ? "../../public/images/".$image : "https://via.placeholder.com/300x400?text=Pas+d'image";
+                                    $img_src = !empty($image) ? "../../public/images/" . $image : "https://via.placeholder.com/300x400?text=Pas+d'image";
                                 ?>
-                                <img src="<?= $img_src ?>" class="card-img-top p-3" alt="<?= $nom ?>" style="height: 300px; object-fit: contain;">
+                            <img src="<?= $img_src ?>" class="card-img-top p-3" alt="<?= $nom ?>" style="height: 300px; object-fit: contain;">
                                 
                                 <div class="card-body">
                                     <div class="badge bg-info text-dark mb-2"><?= $categorie_nom ?></div>

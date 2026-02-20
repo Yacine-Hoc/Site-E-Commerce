@@ -31,7 +31,7 @@ if ($action == 'add' && $_SERVER['REQUEST_METHOD'] == 'POST') {
     $image_nom = "";
     if(isset($_FILES['image']) && $_FILES['image']['error'] == 0){
         $target_dir = "../public/images/produits/";
-        // On crée un nom unique pour éviter les doublons (ex: 123456_pikachu.jpg)
+        // On crée un nom unique pour éviter les doublons 
         $image_nom = time() . "_" . basename($_FILES["image"]["name"]);
         $target_file = $target_dir . $image_nom;
         
@@ -78,7 +78,7 @@ elseif ($action == 'edit' && $_SERVER['REQUEST_METHOD'] == 'POST') {
     // Gestion de la nouvelle image (si envoyée)
     $image_nom = null;
     if(isset($_FILES['image']) && $_FILES['image']['error'] == 0){
-        $target_dir = "../public/images/produits/";
+        $target_dir = "../public/images/";
         $image_nom = time() . "_" . basename($_FILES["image"]["name"]);
         move_uploaded_file($_FILES["image"]["tmp_name"], $target_dir . $image_nom);
         $produit->image = $image_nom; // On met à jour seulement si une image est envoyée

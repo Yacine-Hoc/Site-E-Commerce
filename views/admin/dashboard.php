@@ -19,7 +19,7 @@ include '../templates/header.php';
 
 <div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>Gestion du Stock (Back-Office)</h1>
+        <h1>Gestion du Stock</h1>
         <a href="add_produit.php" class="btn btn-warning">
             + Ajouter une carte
         </a>
