@@ -18,9 +18,21 @@ $path_to_templates = './views/templates/';
   <div class="container">
     <a class="navbar-brand" href="#">Pokémon Shop</a>
     <div class="collapse navbar-collapse">
+      
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="views/produits/index.php">Catalogue</a></li>
+        <li class="nav-item">
+            <a class="nav-link" href="views/produits/index.php">Catalogue</a>
+        </li>
         
+        <li class="nav-item">
+            <a class="nav-link text-info" href="views/panier/index.php">
+                🛒 Panier 
+                <span class="badge bg-info text-dark">
+                    <?= isset($_SESSION['panier']) ? array_sum($_SESSION['panier']) : 0 ?>
+                </span>
+            </a>
+        </li>
+
         <?php if(isset($_SESSION['user_id'])): ?>
             <li class="nav-item"><a class="nav-link text-warning" href="#">Bonjour <?= $_SESSION['user_nom'] ?></a></li>
             <li class="nav-item"><a class="nav-link btn btn-outline-danger btn-sm text-white" href="controllers/UserController.php?action=logout">Déconnexion</a></li>
@@ -29,6 +41,7 @@ $path_to_templates = './views/templates/';
             <li class="nav-item"><a class="nav-link" href="views/users/login.php">Connexion</a></li>
         <?php endif; ?>
       </ul>
+
     </div>
   </div>
 </nav>

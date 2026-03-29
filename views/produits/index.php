@@ -49,33 +49,48 @@ include '../templates/header.php';
                 if($stmt->rowCount() > 0){
                     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)){
                         extract($row);
-                        // $nom, $prix, $description... sont maintenant disponibles directement
                         ?>
+                        
                         <div class="col-md-4 mb-4">
                             <div class="card h-100 shadow-sm">
+                                
                                 <?php 
                                     $img_src = !empty($image) ? "../../public/images/" . $image : "https://via.placeholder.com/300x400?text=Pas+d'image";
                                 ?>
-                            <img src="<?= $img_src ?>" class="card-img-top p-3" alt="<?= $nom ?>" style="height: 300px; object-fit: contain;">
+                                <img src="<?= $img_src ?>" class="card-img-top p-3" alt="<?= htmlspecialchars($nom) ?>" style="height: 300px; object-fit: contain;">
                                 
                                 <div class="card-body">
-                                    <div class="badge bg-info text-dark mb-2"><?= $categorie_nom ?></div>
-                                    <h5 class="card-title"><?= $nom ?></h5>
+                                    <div class="badge bg-info text-dark mb-2"><?= htmlspecialchars($categorie_nom) ?></div>
+                                    <h5 class="card-title"><?= htmlspecialchars($nom) ?></h5>
                                     <p class="card-text text-muted" style="font-size: 0.9rem;">
-                                        <?= substr($description, 0, 50) ?>...
+                                        <?= htmlspecialchars(substr($description, 0, 50)) ?>...
                                     </p>
                                     <h4 class="text-success fw-bold"><?= number_format($prix, 2) ?> €</h4>
                                 </div>
-                                <div class="card-footer bg-white border-top-0 d-grid">
+                                
+                                <div class="card-footer bg-white border-top-0 d-grid gap-2">
                                     <a href="show.php?id=<?= $id ?>" class="btn btn-outline-primary">Voir détails</a>
-                                    <button class="btn btn-warning mt-2">Ajouter au panier</button>
+                                    
+                                    <form action="../../controllers/CartController.php" method="POST" class="d-grid">
+                                        <input type="hidden" name="action" value="add">
+                                        <input type="hidden" name="id_produit" value="<?= $id ?>">
+                                        
+                                        <?php if($stock > 0): ?>
+                                            <input type="hidden" name="quantite" value="1">
+                                            <button type="submit" class="btn btn-warning">Ajouter au panier</button>
+                                        <?php else: ?>
+                                            <button type="button" class="btn btn-secondary" disabled>Rupture de stock</button>
+                                        <?php endif; ?>
+                                    </form>
                                 </div>
+
                             </div>
                         </div>
+                        
                         <?php
                     }
                 } else {
-                    echo "<div class='alert alert-warning'>Aucun produit trouvé dans cette catégorie.</div>";
+                    echo "<div class='col-12'><div class='alert alert-warning'>Aucun produit trouvé dans cette catégorie.</div></div>";
                 }
                 ?>
             </div>
